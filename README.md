@@ -33,4 +33,4 @@
 
 **Also This Mod Have Been Tested With [e4mc](https://modrinth.com/mod/e4mc) And Everything Work Fine**
 
-**I Hope It Work With [Essential Mod](https://modrinth.com/mod/essential) But Sadly I Can't Really Confirm It Because I Have A [Little Problem](https://ely.by/prayoadmii) That Make Me Not Able To Use Essential Mod And Test This Mod With It**
+**I Hope It Work With [Essential Mod](https://modrinth.com/mod/essential) But Sadly I Can't Really Confirm It Because I Have A [Little Problem](https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc) That Make Me Not Able To Use Essential Mod And Test This Mod With It**
