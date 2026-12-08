@@ -11,8 +11,9 @@ import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureHandle;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -263,9 +264,13 @@ public final class LanSettingsScreen extends Screen {
 				image = NativeImage.read(input);
 			}
 
-			this.minecraft.getTextureManager().register(
+			TextureResources resources = TextureResources.from2dImage(
+				() -> "LAN Studio Icon Preview",
+				image
+			);
+			this.minecraft.getTextureManager().registerProvider(
 				ICON_PREVIEW_TEXTURE,
-				new DynamicTexture(() -> "LAN Studio Icon Preview", image)
+				new ExternalTextureProvider(resources)
 			);
 
 			this.iconPreviewLoaded = true;
@@ -279,24 +284,23 @@ public final class LanSettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		graphics.fill(this.previewX - 1, this.previewY - 1, this.previewX + this.previewSize + 1, this.previewY + this.previewSize + 1, 0xFF555555);
 
 		if (this.iconPreviewLoaded) {
+			TextureHandle texture = this.minecraft.getTextureManager().getTexture(ICON_PREVIEW_TEXTURE);
 			graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
-				ICON_PREVIEW_TEXTURE,
+				texture.textureView(),
+				texture.sampler(),
 				this.previewX,
 				this.previewY,
+				this.previewX + this.previewSize,
+				this.previewY + this.previewSize,
 				0.0F,
 				0.0F,
-				this.previewSize,
-				this.previewSize,
-				64,
-				64,
-				64,
-				64
+				1.0F,
+				1.0F
 			);
 		} else {
 			graphics.fill(this.previewX, this.previewY, this.previewX + this.previewSize, this.previewY + this.previewSize, 0xFF222222);
