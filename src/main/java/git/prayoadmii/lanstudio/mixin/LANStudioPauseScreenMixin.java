@@ -23,9 +23,7 @@ public abstract class LANStudioPauseScreenMixin {
 		int buttonY = Math.max(0, screenAccessor.lanstudio$getHeight() - 30);
 		
 		screenAccessor.lanstudio$addRenderableWidget(
-			Button.builder(Component.literal("LAN Studio"), button ->
-				screenAccessor.lanstudio$getMinecraft().gui.setScreen(new LanSettingsScreen((Screen)(Object)this))
-			).bounds(screenAccessor.lanstudio$getWidth() / 2 - 90, buttonY, 180, 20).build()
+			Button.builder(Component.literal("LAN Studio"), button -> screenAccessor.lanstudio$getMinecraft().gui.setScreen(new LanSettingsScreen((Screen)(Object)this))).bounds(screenAccessor.lanstudio$getWidth() / 2 - 90, buttonY, 180, 20).build()
 		);
 	}
 }

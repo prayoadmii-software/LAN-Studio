@@ -30,6 +30,7 @@ public final class LanIconPickerScreen extends Screen {
 
 	public LanIconPickerScreen(final Screen parent, final Path initialDirectory, final Consumer<Path> onSelected) {
 		super(Component.literal("Choose LAN Server Icon"));
+
 		this.parent = parent;
 		this.directory = initialDirectory;
 		this.onSelected = onSelected;
@@ -38,7 +39,9 @@ public final class LanIconPickerScreen extends Screen {
 	@Override
 	protected void init() {
 		this.scale = Math.min(1.0F, Math.min(Math.max(0, this.width - 20) / (float)DESIGN_WIDTH, Math.max(0, this.height - 16) / (float)DESIGN_HEIGHT));
+
 		this.contentWidth = Math.round(DESIGN_WIDTH * this.scale);
+
 		this.refreshEntries();
 	}
 
@@ -47,8 +50,7 @@ public final class LanIconPickerScreen extends Screen {
 			this.entries = children
 				.filter(path -> Files.isDirectory(path) || path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".png"))
 				.sorted(
-					Comparator.<Path, Boolean>comparing(path -> !Files.isDirectory(path))
-						.thenComparing(path -> path.getFileName().toString(), String.CASE_INSENSITIVE_ORDER)
+					Comparator.<Path, Boolean>comparing(path -> !Files.isDirectory(path)).thenComparing(path -> path.getFileName().toString(), String.CASE_INSENSITIVE_ORDER)
 				)
 				.toList();
 			
@@ -67,6 +69,7 @@ public final class LanIconPickerScreen extends Screen {
 		@NonNull String currentPath = this.pathField == null
 			? java.util.Objects.requireNonNull(this.directory.toString())
 			: java.util.Objects.requireNonNull(this.pathField.getValue());
+		
 		this.clearWidgets();
 
 		int left = (this.width - this.contentWidth) / 2;
@@ -84,19 +87,14 @@ public final class LanIconPickerScreen extends Screen {
 		);
 
 		this.pathField.setMaxLength(1024);
-
 		this.pathField.setValue(currentPath);
 
 		this.addRenderableWidget(
-			Button.builder(Component.literal("Go"), button -> this.navigateToPath())
-				.bounds(left + this.contentWidth - goWidth, top + this.scaled(16), goWidth, buttonHeight)
-				.build()
+			Button.builder(Component.literal("Go"), button -> this.navigateToPath()).bounds(left + this.contentWidth - goWidth, top + this.scaled(16), goWidth, buttonHeight).build()
 		);
 
 		this.addRenderableWidget(
-			Button.builder(Component.literal("Up"), button -> this.navigateToParent())
-				.bounds(left, top + this.scaled(42), this.scaled(64), buttonHeight)
-				.build()
+			Button.builder(Component.literal("Up"), button -> this.navigateToParent()).bounds(left, top + this.scaled(42), this.scaled(64), buttonHeight).build()
 		);
 
 		int start = this.page * PAGE_SIZE;
@@ -114,9 +112,11 @@ public final class LanIconPickerScreen extends Screen {
 						this.directory = entry;
 						this.page = 0;
 						this.pathField = null;
+
 						this.refreshEntries();
 					} else {
 						this.minecraft.gui.setScreen(this.parent);
+
 						this.onSelected.accept(entry);
 					}
 				}).bounds(left, rowY, this.contentWidth, buttonHeight).build()
@@ -144,9 +144,7 @@ public final class LanIconPickerScreen extends Screen {
 		next.active = end < this.entries.size();
 
 		this.addRenderableWidget(
-			Button.builder(Component.literal("Cancel"), button -> this.onClose())
-				.bounds(this.width / 2 - this.scaled(50), top + this.scaled(236), this.scaled(100), buttonHeight)
-				.build()
+			Button.builder(Component.literal("Cancel"), button -> this.onClose()).bounds(this.width / 2 - this.scaled(50), top + this.scaled(236), this.scaled(100), buttonHeight).build()
 		);
 
 		String message = status.isEmpty() && this.entries.isEmpty() ? "No PNG Files Or Folders In This Directory!" : status;
@@ -159,6 +157,7 @@ public final class LanIconPickerScreen extends Screen {
 	private void navigateToPath() {
 		try {
 			Path enteredPath = Path.of(this.pathField.getValue());
+
 			Path target = enteredPath.isAbsolute() ? enteredPath : this.directory.resolve(enteredPath);
 
 			if (!Files.isDirectory(target)) {
@@ -168,8 +167,10 @@ public final class LanIconPickerScreen extends Screen {
 			}
 
 			this.directory = target.normalize();
+
 			this.page = 0;
 			this.pathField = null;
+
 			this.refreshEntries();
 		} catch (InvalidPathException exception) {
 			this.statusLabel.setMessage(Component.literal("That Folder Path Is Invalid!"));
@@ -183,6 +184,7 @@ public final class LanIconPickerScreen extends Screen {
 			this.directory = parentDirectory;
 			this.page = 0;
 			this.pathField = null;
+
 			this.refreshEntries();
 		}
 	}
